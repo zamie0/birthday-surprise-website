@@ -41,12 +41,12 @@ function writeNum(k: string, v: number) {
 }
 
 export default function App() {
-  const [stage, setStage] = useState(() => readNum('habil-stage'));
-  const [maxStage, setMaxStage] = useState(() => Math.max(readNum('habil-max'), readNum('habil-stage')));
+  const [stage, setStage] = useState(() => readNum('bday-stage'));
+  const [maxStage, setMaxStage] = useState(() => Math.max(readNum('bday-max'), readNum('bday-stage')));
   const [muted, setMutedState] = useState(isMuted());
   const [loading, setLoading] = useState(() => {
     try {
-      return sessionStorage.getItem('habil-loaded') !== '1';
+      return sessionStorage.getItem('bday-loaded') !== '1';
     } catch {
       return true;
     }
@@ -58,7 +58,7 @@ export default function App() {
     const t = setTimeout(() => {
       setLoading(false);
       try {
-        sessionStorage.setItem('habil-loaded', '1');
+        sessionStorage.setItem('bday-loaded', '1');
       } catch {
         /* ignore */
       }
@@ -68,10 +68,10 @@ export default function App() {
 
   const go = useCallback((i: number) => {
     setStage(i);
-    writeNum('habil-stage', i);
+    writeNum('bday-stage', i);
     setMaxStage((m) => {
       const nm = Math.max(m, i);
-      writeNum('habil-max', nm);
+      writeNum('bday-max', nm);
       return nm;
     });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -80,7 +80,7 @@ export default function App() {
   const next = useCallback(() => go(Math.min(stage + 1, STAGES.length - 1)), [go, stage]);
   const restart = useCallback(() => {
     setMaxStage(0);
-    writeNum('habil-max', 0);
+    writeNum('bday-max', 0);
     go(0);
   }, [go]);
 

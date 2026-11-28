@@ -10,7 +10,7 @@
  *  items for separate paragraphs.
  */
 
-const name = 'Habil';
+const name = 'Your Name'; // ← change to the birthday person's name
 const age = 25;
 
 export const birthday = {

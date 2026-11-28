@@ -22,7 +22,7 @@ const listeners = new Set<(m: boolean) => void>();
 
 function readMuted() {
   try {
-    return localStorage.getItem('habil-muted') === '1';
+    return localStorage.getItem('bday-muted') === '1';
   } catch {
     return false;
   }
@@ -91,7 +91,7 @@ export function onMuteChange(fn: (m: boolean) => void) {
 export function setMuted(m: boolean) {
   muted = m;
   try {
-    localStorage.setItem('habil-muted', m ? '1' : '0');
+    localStorage.setItem('bday-muted', m ? '1' : '0');
   } catch {
     /* ignore */
   }
@@ -249,7 +249,7 @@ export function startMusic() {
   if (musicOn) return;
   musicOn = true;
   try {
-    sessionStorage.setItem('habil-music', '1');
+    sessionStorage.setItem('bday-music', '1');
   } catch {
     /* ignore */
   }
@@ -294,7 +294,7 @@ export function unlockAudio() {
 if (typeof window !== 'undefined') {
   let wanted = false;
   try {
-    wanted = sessionStorage.getItem('habil-music') === '1' || Number(sessionStorage.getItem('habil-stage')) > 0;
+    wanted = sessionStorage.getItem('bday-music') === '1' || Number(sessionStorage.getItem('bday-stage')) > 0;
   } catch {
     /* ignore */
   }
