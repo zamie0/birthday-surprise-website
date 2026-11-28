@@ -84,36 +84,32 @@ export const birthday = {
     /**
      * image: shown on the card once it flips (put files in /public/images/choice/).
      * Use '' for no photo (falls back to the emoji).
-     * credit: required for the Creative Commons photos below. Keep it if you keep the photo.
+     * credit: optional { author, license, url } if you use someone else's photo.
      */
     options: [
       {
         letter: 'A',
         label: 'Buffet',
         emoji: '🍖',
-        image: 'images/choice/a-buffet.jpg',
-        credit: { author: 'Geoffreyrabbit', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Grilled_meat_collection_in_buffet.jpg' },
+        image: '',
       },
       {
         letter: 'B',
         label: 'LEGOLAND',
         emoji: '🧱',
-        image: 'images/choice/b-legoland.jpg',
-        credit: { author: 'milst1', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Entrance_Legoland_Malaysia.jpg' },
+        image: '',
       },
       {
         letter: 'C',
         label: '5-Star Hotel',
         emoji: '🏨',
-        image: 'images/choice/c-hotel.jpg',
-        credit: { author: 'Basile Morin', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg' },
+        image: '',
       },
       {
         letter: 'D',
         label: 'Genting Highlands',
         emoji: '🚠',
-        image: 'images/choice/d-genting.jpg',
-        credit: { author: 'Chongkian', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Awana_Skyway.jpg' },
+        image: '',
       },
     ] as ChoiceOption[],
     /** Shown if he taps B, C or D first. */
@@ -162,9 +158,9 @@ export const birthday = {
     headline: 'BONUS BIRTHDAY SURPRISE! 🎢🎟️',
     place: 'BERJAYA TIMES SQUARE THEME PARK!',
     ticketPlace: 'Berjaya Times Square Theme Park',
-    /** Photo at the top of the ticket ('' to hide). Keep the credit if you keep this photo. */
-    ticketPhoto: 'images/bonus/theme-park.jpg',
-    ticketPhotoCredit: { author: 'Cmglee', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Berjaya_Times_Square_theme_park.jpg' } as
+    /** Photo at the top of the ticket ('' to hide). Add a credit if you use someone else's photo. */
+    ticketPhoto: '',
+    ticketPhotoCredit: null as
       | { author: string; license: string; url: string }
       | null,
     ticketLabel: 'Birthday Surprise Voucher',
